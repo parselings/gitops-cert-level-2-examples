@@ -24,13 +24,11 @@ spec:
 
   ignoreDifferences:
     - kind: Secret
-      namespace: argocd
       jsonPointers:
         - /data/my-password
     - group: apps
       kind: Deployment
-      namespace: argocd
       jsonPointers:
-        - /metadata/creation
+        - /metadata/annocation/creation
 
 
