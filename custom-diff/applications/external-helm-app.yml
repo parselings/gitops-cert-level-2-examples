@@ -22,9 +22,15 @@ spec:
     syncOptions:
       - CreateNamespace=true  
 
-ignoreDifferences:
-- group: apps
-kind: Deployment
-jsonPointers:
-- /spec/replicas
+  ignoreDifferences:
+    - kind: Secret
+      namespace: argocd
+      jsonPointers:
+        - /data/my-password
+    - group: apps
+      kind: Deployment
+      namespace: argocd
+      jsonPointers:
+        - /metadata/creation
+
 
